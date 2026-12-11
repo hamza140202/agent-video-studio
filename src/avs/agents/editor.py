@@ -17,9 +17,7 @@ For a 16:9 (1920x1080) frame with 9:16 (vertical) source:
 """
 from __future__ import annotations
 
-import asyncio
 import shutil
-import subprocess
 import tempfile
 from pathlib import Path
 from typing import Protocol

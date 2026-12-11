@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-video-studio"
-version = "1.2.0"
+version = "1.3.0"
 description = "Multi-agent system that turns a content idea + source TikToks into a publish-ready YouTube compilation video (16:9, blurred background, centered vertical source)."
 readme = "README.md"
 license = {text = "MIT"}
@@ -36,6 +36,13 @@ dependencies = [
     "agent-video-downloader>=1.2.0",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+]
+
 [project.urls]
 Homepage = "https://github.com/hamza140202/agent-video-studio"
 Repository = "https://github.com/hamza140202/agent-video-studio"
@@ -51,3 +58,11 @@ where = ["src"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

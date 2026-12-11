@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import os
 import secrets
-import json
 from pathlib import Path
 from typing import Any
 

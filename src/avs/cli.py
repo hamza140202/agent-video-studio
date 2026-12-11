@@ -98,11 +98,11 @@ def run(brief: str, urls_file: str | None, reference: str | None,
 @cli.command()
 def agents() -> None:
     """Show agent versions."""
+    from avs.agents.critic import FfprobeCritic
+    from avs.agents.editor import FFmpegEditor
+    from avs.agents.publisher import FFmpegPublisher
     from avs.agents.researcher import AvdResearcher
     from avs.agents.style_analyst import TemplateStyleAnalyst
-    from avs.agents.editor import FFmpegEditor
-    from avs.agents.critic import FfprobeCritic
-    from avs.agents.publisher import FFmpegPublisher
     from avs.director import DefaultDirector
 
     table = Table(title="Agent versions")

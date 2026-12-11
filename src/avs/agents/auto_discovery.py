@@ -18,9 +18,7 @@ from __future__ import annotations
 import asyncio
 import json
 import re
-import subprocess
 from pathlib import Path
-from typing import Protocol
 
 from avs.models import Clip, ResearchReport
 from avs.utils.ff import get_video_info

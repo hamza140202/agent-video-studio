@@ -9,12 +9,11 @@ and re-runs the Editor + Critic (max 1 retry).
 """
 from __future__ import annotations
 
-import asyncio
 from datetime import datetime
 from pathlib import Path
 from typing import Protocol
 
-from avs.models import StudioResult, StyleProfile, ResearchReport
+from avs.models import ResearchReport, StudioResult, StyleProfile
 from avs.utils.logging import get_logger
 
 log = get_logger("avs.director")
@@ -36,11 +35,11 @@ class DefaultDirector:
     __version__ = "1.0.0"
 
     def __init__(self) -> None:
+        from avs.agents.critic import FfprobeCritic
+        from avs.agents.editor import FFmpegEditor
+        from avs.agents.publisher import FFmpegPublisher
         from avs.agents.researcher import AvdResearcher
         from avs.agents.style_analyst import TemplateStyleAnalyst
-        from avs.agents.editor import FFmpegEditor
-        from avs.agents.critic import FfprobeCritic
-        from avs.agents.publisher import FFmpegPublisher
 
         self.researcher = AvdResearcher()
         self.style_analyst = TemplateStyleAnalyst()

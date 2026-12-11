@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Protocol
 
 from avs.models import Clip, CritiqueReport, StyleProfile
-from avs.utils.ff import get_video_info, probe
+from avs.utils.ff import get_video_info
 from avs.utils.logging import get_logger
 
 log = get_logger("avs.critic")
